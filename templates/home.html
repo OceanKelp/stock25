@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Stock25{% endblock %}
+
+{% block content %}
+<h1>Welcome to Stock25</h1>
+<p>This is a Django-based stock management application with user registration.</p>
+
+{% if user.is_authenticated %}
+    <p>You are logged in as <strong>{{ user.username }}</strong>.</p>
+    <p><a href="{% url 'profile' %}">View your profile</a></p>
+{% else %}
+    <p>Please <a href="{% url 'login' %}">login</a> or <a href="{% url 'signup' %}">sign up</a> to get started.</p>
+{% endif %}
+{% endblock %}
